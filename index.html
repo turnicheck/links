@@ -1,100 +1,106 @@
-\documentclass[11pt, a4paper]{article}
-
-% --- UNIVERSAL PREAMBLE BLOCK ---
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
-\usepackage{fontspec}
-
-\usepackage[spanish, bidi=basic, provide=*]{babel}
-
-\babelprovide[import, onchar=ids fonts]{spanish}
-\babelprovide[import, onchar=ids fonts]{english}
-
-% Configuración de la fuente principal a Noto Sans (tipografía limpia y moderna)
-\babelfont{rm}{Noto Sans}
-
-% Configuración para listas en español
-\usepackage{enumitem}
-\setlist[itemize]{label=-}
-% --- END UNIVERSAL PREAMBLE BLOCK ---
-
-% Paquetes para diseño gráfico, colores y enlaces
-\usepackage{xcolor}
-\usepackage{tikz}
-% hyperref debe ser el último paquete cargado
-\usepackage[hidelinks]{hyperref} 
-
-% ==========================================
-% DEFINICIÓN DE LA PALETA DE COLORES
-% ==========================================
-% Se utiliza una paleta sobria de negros y azules para transmitir confianza y tecnología
-\definecolor{brandblue}{HTML}{0055FF} % Azul tecnológico y vibrante
-\definecolor{branddark}{HTML}{0A0A0A} % Fondo negro profundo
-\definecolor{brandgray}{HTML}{1A1A1A} % Gris oscuro para el fondo de los botones
-\definecolor{textlight}{HTML}{F3F4F6} % Blanco apagado para reducir la fatiga visual
-
-\begin{document}
-
-% Aplicar el color de fondo y el color del texto a toda la página
-\pagecolor{branddark}
-\color{textlight}
-
-% Espaciado superior para centrar verticalmente el contenido
-\vspace*{2.5cm}
-
-\begin{center}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurniCheck | Servicio Turnitin</title>
     
-    % ==========================================
-    % SECCIÓN DEL ENCABEZADO (LOGO Y NOMBRE)
-    % ==========================================
-    \hspace{0.2cm}
-    % Nombre de la marca destacado
-    {\fontsize{32}{40}\selectfont \textbf{TurniCheck | Servicio Turnitin}}
-
-    \vspace{2.5cm}
-
-    % ==========================================
-    % SECCIÓN PRINCIPAL: TÍTULO
-    % ==========================================
-    {\LARGE \textbf{Contáctanos}}
-
-    \vspace{1.5cm}
-
-    % ==========================================
-    % CONFIGURACIÓN DE LOS BOTONES
-    % ==========================================
-    % Creamos un comando personalizado para generar botones idénticos y mantener la coherencia.
-    % Argumento 1: URL de redirección
-    % Argumento 2: Texto del botón
-    \newcommand{\socialbutton}[2]{%
-        \href{#1}{%
-            \begin{tikzpicture}
-                \node[
-                    fill=brandgray,       % Fondo del botón
-                    draw=brandblue,       % Borde azul para destacar
-                    line width=1pt,
-                    text=white,           % Texto en blanco
-                    font=\Large,
-                    rounded corners=12pt, % Bordes redondeados modernos
-                    inner sep=15pt,       % Padding interior amplio
-                    minimum width=10cm,   % Ancho uniforme para todos los botones
-                    align=center
-                ] {#2};
-            \end{tikzpicture}%
+    <!-- Importar la fuente Noto Sans para mantener la misma tipografía del PDF -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Importar Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de los colores de tu marca en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandblue: '#0055FF',
+                        branddark: '#0A0A0A',
+                        brandgray: '#1A1A1A',
+                        textlight: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans"', 'sans-serif'],
+                    }
+                }
+            }
         }
-        \vspace{0.7cm} \\ % Espaciado entre botones
-    }
+    </script>
+</head>
+<body class="bg-branddark text-textlight font-sans min-h-screen flex flex-col items-center justify-center p-6 antialiased selection:bg-brandblue selection:text-white">
 
-    % ==========================================
-    % ENLACES DE REDIRECCIÓN
-    % ==========================================
-    % Se han escapado los símbolos de porcentaje (\%) en el enlace de WhatsApp 
-    % para evitar que LaTeX los interprete como comentarios.
-    \socialbutton{https://turnicheck.github.io/Servicioturnitin/} {Página Web}
-    \socialbutton{wa.link/efzjpv} {WhatsApp}
-    \socialbutton{https://www.tiktok.com/@turnicheckk?_r=1&_t=ZS-943fJ3GVzHQ} {TikTok}
-    \socialbutton{https://www.facebook.com/share/1BxXDD9PWh/?mibextid=wwXIfr} {Facebook}
-    \socialbutton{https://www.instagram.com/turnicheckkk?igsh=MTVrOHlyOWdtZ2p1cg==} {Instagram}
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-md flex flex-col items-center">
+        
+        <!-- ==========================================
+             SECCIÓN DEL ENCABEZADO
+             ========================================== -->
+        <header class="text-center mb-12">
+            <!-- Nombre de la marca -->
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-center leading-tight">
+                TurniCheck <br>
+                <span class="text-3xl md:text-4xl text-gray-400 font-medium mt-2 block"> Servicio Turnitin </span>
+            </h1>
+        </header>
 
-\end{center}
+        <!-- ==========================================
+             SECCIÓN PRINCIPAL: TÍTULO
+             ========================================== -->
+        <section class="w-full text-center">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8">
+                Contáctanos
+            </h2>
 
-\end{document}
+            <!-- ==========================================
+                 ENLACES DE REDIRECCIÓN (BOTONES)
+                 ========================================== -->
+            <nav class="flex flex-col gap-5 w-full">
+                
+                <!-- Botón: Página Web -->
+                <a href="https://turnicheck.github.io/Servicioturnitin/" target="_blank" rel="noopener noreferrer" 
+                   class="group relative w-full flex items-center justify-center bg-brandgray border-2 border-brandblue text-textlight text-xl font-medium py-4 px-6 rounded-2xl transition-all duration-300 ease-out hover:bg-brandblue hover:text-white hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,85,255,0.4)]">
+                    Página Web
+                </a>
+
+                <!-- Botón: WhatsApp -->
+                <!-- Nota: Se agregó 'https://' para asegurar que el enlace funcione correctamente en navegadores -->
+                <a href="https://wa.link/efzjpv" target="_blank" rel="noopener noreferrer" 
+                   class="group relative w-full flex items-center justify-center bg-brandgray border-2 border-brandblue text-textlight text-xl font-medium py-4 px-6 rounded-2xl transition-all duration-300 ease-out hover:bg-brandblue hover:text-white hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,85,255,0.4)]">
+                    WhatsApp
+                </a>
+
+                <!-- Botón: TikTok -->
+                <a href="https://www.tiktok.com/@turnicheckk?_r=1&_t=ZS-943fJ3GVzHQ" target="_blank" rel="noopener noreferrer" 
+                   class="group relative w-full flex items-center justify-center bg-brandgray border-2 border-brandblue text-textlight text-xl font-medium py-4 px-6 rounded-2xl transition-all duration-300 ease-out hover:bg-brandblue hover:text-white hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,85,255,0.4)]">
+                    TikTok
+                </a>
+
+                <!-- Botón: Facebook -->
+                <a href="https://www.facebook.com/share/1BxXDD9PWh/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
+                   class="group relative w-full flex items-center justify-center bg-brandgray border-2 border-brandblue text-textlight text-xl font-medium py-4 px-6 rounded-2xl transition-all duration-300 ease-out hover:bg-brandblue hover:text-white hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,85,255,0.4)]">
+                    Facebook
+                </a>
+
+                <!-- Botón: Instagram -->
+                <a href="https://www.instagram.com/turnicheckkk?igsh=MTVrOHlyOWdtZ2p1cg==" target="_blank" rel="noopener noreferrer" 
+                   class="group relative w-full flex items-center justify-center bg-brandgray border-2 border-brandblue text-textlight text-xl font-medium py-4 px-6 rounded-2xl transition-all duration-300 ease-out hover:bg-brandblue hover:text-white hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(0,85,255,0.4)]">
+                    Instagram
+                </a>
+
+            </nav>
+        </section>
+        
+        <!-- Footer opcional para dar un cierre visual -->
+        <footer class="mt-12 text-gray-500 text-sm">
+            &copy; 2026 TurniCheck
+        </footer>
+
+    </main>
+
+</body>
+</html>
