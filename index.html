@@ -1,0 +1,100 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Configuración de la fuente principal a Noto Sans (tipografía limpia y moderna)
+\babelfont{rm}{Noto Sans}
+
+% Configuración para listas en español
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+% --- END UNIVERSAL PREAMBLE BLOCK ---
+
+% Paquetes para diseño gráfico, colores y enlaces
+\usepackage{xcolor}
+\usepackage{tikz}
+% hyperref debe ser el último paquete cargado
+\usepackage[hidelinks]{hyperref} 
+
+% ==========================================
+% DEFINICIÓN DE LA PALETA DE COLORES
+% ==========================================
+% Se utiliza una paleta sobria de negros y azules para transmitir confianza y tecnología
+\definecolor{brandblue}{HTML}{0055FF} % Azul tecnológico y vibrante
+\definecolor{branddark}{HTML}{0A0A0A} % Fondo negro profundo
+\definecolor{brandgray}{HTML}{1A1A1A} % Gris oscuro para el fondo de los botones
+\definecolor{textlight}{HTML}{F3F4F6} % Blanco apagado para reducir la fatiga visual
+
+\begin{document}
+
+% Aplicar el color de fondo y el color del texto a toda la página
+\pagecolor{branddark}
+\color{textlight}
+
+% Espaciado superior para centrar verticalmente el contenido
+\vspace*{2.5cm}
+
+\begin{center}
+    
+    % ==========================================
+    % SECCIÓN DEL ENCABEZADO (LOGO Y NOMBRE)
+    % ==========================================
+    \hspace{0.2cm}
+    % Nombre de la marca destacado
+    {\fontsize{32}{40}\selectfont \textbf{TurniCheck | Servicio Turnitin}}
+
+    \vspace{2.5cm}
+
+    % ==========================================
+    % SECCIÓN PRINCIPAL: TÍTULO
+    % ==========================================
+    {\LARGE \textbf{Contáctanos}}
+
+    \vspace{1.5cm}
+
+    % ==========================================
+    % CONFIGURACIÓN DE LOS BOTONES
+    % ==========================================
+    % Creamos un comando personalizado para generar botones idénticos y mantener la coherencia.
+    % Argumento 1: URL de redirección
+    % Argumento 2: Texto del botón
+    \newcommand{\socialbutton}[2]{%
+        \href{#1}{%
+            \begin{tikzpicture}
+                \node[
+                    fill=brandgray,       % Fondo del botón
+                    draw=brandblue,       % Borde azul para destacar
+                    line width=1pt,
+                    text=white,           % Texto en blanco
+                    font=\Large,
+                    rounded corners=12pt, % Bordes redondeados modernos
+                    inner sep=15pt,       % Padding interior amplio
+                    minimum width=10cm,   % Ancho uniforme para todos los botones
+                    align=center
+                ] {#2};
+            \end{tikzpicture}%
+        }
+        \vspace{0.7cm} \\ % Espaciado entre botones
+    }
+
+    % ==========================================
+    % ENLACES DE REDIRECCIÓN
+    % ==========================================
+    % Se han escapado los símbolos de porcentaje (\%) en el enlace de WhatsApp 
+    % para evitar que LaTeX los interprete como comentarios.
+    \socialbutton{https://turnicheck.github.io/Servicioturnitin/} {Página Web}
+    \socialbutton{wa.link/efzjpv} {WhatsApp}
+    \socialbutton{https://www.tiktok.com/@turnicheckk?_r=1&_t=ZS-943fJ3GVzHQ} {TikTok}
+    \socialbutton{https://www.facebook.com/share/1BxXDD9PWh/?mibextid=wwXIfr} {Facebook}
+    \socialbutton{https://www.instagram.com/turnicheckkk?igsh=MTVrOHlyOWdtZ2p1cg==} {Instagram}
+
+\end{center}
+
+\end{document}
